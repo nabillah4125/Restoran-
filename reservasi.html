@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reservasi Meja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #f9f9f9;
+    }
+
+    header {
+      background: #004aad; /* Biru */
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 18px;
+      background: #004aad;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #d4af37; /* emas */
+      color: #fff;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #004aad;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    textarea {
+      resize: vertical;
+      grid-column: 1 / span 2; /* full lebar */
+    }
+
+    button {
+      grid-column: 1 / span 2; /* full lebar */
+      margin-top: 20px;
+      padding: 14px;
+      background: #004aad;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d4af37; /* Emas */
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      margin-top: 50px;
+    }
+
+    /* Responsif: kalau layar kecil jadi 1 kolom */
+    @media (max-width: 600px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      textarea, button {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Formulir Reservasi Meja</h1>
+  </header>
+
+  <div class="container">
+    <!-- Tombol Kembali -->
+    <a href="index.html" class="back-btn">← Kembali</a>
+
+    <form action="proses_reservasi.php" method="POST">
+      <div>
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div>
+        <label for="telepon">Nomor Telepon</label>
+        <input type="tel" id="telepon" name="telepon" required>
+      </div>
+
+      <div>
+        <label for="jumlah">Jumlah Orang</label>
+        <input type="number" id="jumlah" name="jumlah" min="1" max="20" required>
+      </div>
+
+      <div>
+        <label for="tanggal">Tanggal Reservasi</label>
+        <input type="date" id="tanggal" name="tanggal" required>
+      </div>
+
+      <div>
+        <label for="waktu">Waktu</label>
+        <select id="waktu" name="waktu" required>
+          <option value="">-- Pilih Waktu --</option>
+          <option value="12:00 - 14:00">12:00 - 14:00</option>
+          <option value="14:00 - 16:00">14:00 - 16:00</option>
+          <option value="18:00 - 20:00">18:00 - 20:00</option>
+          <option value="20:00 - 22:00">20:00 - 22:00</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="pesan">Pesan Tambahan (opsional)</label>
+        <textarea id="pesan" name="pesan" rows="4" placeholder="Contoh: Minta meja dekat jendela"></textarea>
+      </div>
+
+      <button type="submit">Kirim Reservasi</button>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 Blue & White Resto
+  </footer>
+
+</body>
+</html>

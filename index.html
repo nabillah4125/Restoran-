@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restaurant KU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+    }
+    .logo img {
+      height: 52px;
+    }
+    nav {
+      display: flex;
+      gap: 30px;
+      font-size: 16px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #004aad;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #d4af37; /* emas */
+    }
+    .auth a {
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-daftar {
+      background-color: #004aad;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .btn-daftar:hover {
+      background-color: #d4af37;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      background: url('images/restaurant-hero.jpg') no-repeat center center;
+      background-size: cover;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 80px 60px;
+      height: 100vh;
+      margin-top: 90px;
+    }
+    .hero-text {
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 12px;
+    }
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    .hero-text a {
+      background: #004aad;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .hero-text a:hover {
+      background: #d4af37;
+    }
+
+    /* MENU SPESIAL */
+    #menu {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8f8f8, #ffffff);
+      padding: 80px 20px;
+      text-align: center;
+    }
+    #menu h1 {
+      font-size: 2.5rem;
+      color: #004aad;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    #menu p {
+      font-size: 1.1rem;
+      color: #444;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+    .menu-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      padding: 25px;
+      transition: transform 0.3s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .menu-card h3 {
+      font-size: 1.2rem;
+      color: #004aad;
+      margin-bottom: 10px;
+    }
+    .menu-card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* RESERVASI */
+    #reservasi {
+      padding: 60px;
+      background: #f9f9f9;
+    }
+    #reservasi h1 {
+      text-align: center;
+      color: #004aad;
+      margin-bottom: 10px;
+      font-size: 36px;
+    }
+    #reservasi p {
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 40px;
+    }
+    #reservasi a {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #004aad;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    #reservasi a:hover {
+      background: #d4af37;
+    }
+
+    /* ARTIKEL */
+    #artikel {
+      padding: 60px;
+    }
+    #artikel h1 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #004aad;
+    }
+    #artikel p {
+      text-align: center;
+      font-size: 16px;
+      color: #555;
+    }
+    .artikel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .artikel-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+    .artikel-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .artikel-card div {
+      padding: 20px;
+    }
+    .artikel-card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #004aad;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .artikel-card a:hover {
+      color: #d4af37;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #111;
+      color: #aaa;
+      padding: 60px 20px 100px;
+      text-align: center;
+    }
+    footer img {
+      height: 60px;
+      margin-bottom: 10px;
+    }
+    footer p {
+      margin: 10px 0;
+    }
+    footer a {
+      text-decoration: none;
+      color: #aaa;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: #d4af37;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="images/logorestaurant.png" alt="Restaurant KU">
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#reservasi">Reservasi</a>  
+      <a href="#artikel">Artikel</a>
+    </nav>
+    <div class="auth">
+      <a href="login.php">Masuk</a>
+      <a href="register.php" class="btn-daftar">Daftar</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+ <!-- HERO SECTION -->
+<section id="hero" style="
+  background: url('images/hero-restaurant.jpg') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+">
+
+  <!-- Overlay agar teks lebih terbaca -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+  "></div>
+
+  <div style="position: relative; z-index: 2; max-width: 800px;">
+    <h1 style="font-size: 64px; margin-bottom: 20px; font-weight: 700; color: #fff;">
+      Selamat Datang di <span style="color:#d4af37;">Blue & White Resto</span>
+    </h1>
+    <p style="font-size: 20px; margin-bottom: 30px; color:#f1f1f1;">
+      Nikmati hidangan spesial kami dengan cita rasa autentik dan suasana hangat.
+    </p>
+    <a href="#menu" style="
+      padding: 14px 32px;
+      background: #004aad;
+      color: #fff;
+      font-size: 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    ">Lihat Menu</a>
+  </div>
+</section>
+
+
+  <!-- MENU -->
+  <section id="menu">
+    <h1>Menu Spesial</h1>
+    <p>Hidangan terbaik kami, dimasak dengan bahan segar pilihan setiap hari.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="upload/steak.jpg" alt="Steak Premium">
+        <h3>Steak Premium</h3>
+        <p>Daging sapi pilihan dengan saus khas restoran kami.</p>
+      </div>
+
+      <div class="menu-card">
+        <img src="upload/pasta.jpg" alt="Pasta Carbonara">
+        <h3>Pasta Carbonara</h3>
+        <p>Racikan pasta creamy dengan sentuhan Italia otentik.</p>
+      </div>
+
+      <div class="menu-card">
+        <img src="upload/dessert.jpg" alt="Dessert Spesial">
+        <h3>Dessert Spesial</h3>
+        <p>Penutup manis sempurna untuk melengkapi santap malam Anda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVASI -->
+  <section id="reservasi">
+    <h1>Reservasi</h1>
+    <p>Pesan meja Anda sekarang dan nikmati suasana kuliner elegan bersama orang terdekat.</p>
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="reservasi.html">Reservasi Sekarang</a>
+    </div>
+  </section>
+
+  <!-- ARTIKEL -->
+  <section id="artikel">
+    <h1>Artikel Kuliner</h1>
+    <p>Baca tips kuliner, cerita makanan, dan info terbaru dari Restaurant KU.</p>
+
+    <div class="artikel-grid">
+      <div class="artikel-card">
+        <img src="upload/tips-wine.jpg" alt="Tips Wine Pairing">
+        <div>
+          <h3>Tips Wine Pairing untuk Pemula</h3>
+          <p>Cara memilih wine yang tepat untuk setiap hidangan.</p>
+          <a href="artikel1.html">Read More →</a>
+        </div>
+      </div>
+
+      <div class="artikel-card">
+        <img src="upload/chef.jpg" alt="Cerita Chef">
+        <div>
+          <h3>Cerita di Balik Dapur Restaurant KU</h3>
+          <p>Kisah para chef yang menciptakan hidangan istimewa.</p>
+          <a href="artikel2.html">Read More →</a>
+        </div>
+      </div>
+
+      <div class="artikel-card">
+        <img src="upload/healthy-food.jpg" alt="Makanan Sehat">
+        <div>
+          <h3>Makanan Sehat untuk Gaya Hidup Aktif</h3>
+          <p>Inspirasi menu sehat tanpa mengorbankan rasa.</p>
+          <a href="artikel3.html">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="images/logorestaurant.png" alt="Restaurant KU">
+    <p style="font-size: 1.1rem; font-weight: 600; color: #eee;">Pengalaman Kuliner Terbaik di Kota Anda</p>
+    <div style="margin: 30px 0; font-size: 0.9rem; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+    <p style="font-size: 0.85rem; color: #666;">&copy; 2025 Restaurant KU. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
